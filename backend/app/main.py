@@ -1,4 +1,4 @@
-"""FastAPI entry point. Run with: uvicorn app.main:app --reload --port 8000"""
+"""FastAPI entry point. Run with: uvicorn app.main:app --reload --port 8010"""
 import json
 import logging
 from typing import Literal

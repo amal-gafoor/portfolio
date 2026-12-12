@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-[1100px] px-5 pb-32 pt-20 md:px-8 md:pb-20 md:pt-28">
+    <section id="contact" className="mx-auto max-w-[1100px] px-5 pb-32 pt-20 md:px-8 lg:pb-20 md:pt-28">
       <Reveal>
         <Card className="py-0">
           <CardContent className="flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-12">

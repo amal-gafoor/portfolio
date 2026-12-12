@@ -4,7 +4,7 @@ Next.js + Tailwind + shadcn/ui. Renders the site only; the chat sends each quest
 
 ```bash
 npm install
-cp .env.example .env.local   # NEXT_PUBLIC_API_URL, defaults to http://localhost:8000
+cp .env.example .env.local   # NEXT_PUBLIC_API_URL, defaults to http://localhost:8010
 npm run dev
 ```
 

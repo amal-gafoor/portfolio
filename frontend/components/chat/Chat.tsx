@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { ArrowUp, ArrowUpRight, ChevronDown, FileText, Mail, Phone, Wrench } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ChevronDown, FileText, Mail, Phone, Sparkles, Wrench } from "lucide-react";
 import type { ChatMessage, Source, Stats, StreamEvent, UiAction } from "@/lib/chat-types";
 import type { Project } from "@/content/site";
 import { Badge } from "@/components/ui/badge";
@@ -36,7 +36,7 @@ const SUGGESTIONS = [
 ];
 
 /** The Python backend that runs the agent (see /backend). */
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8010").replace(/\/$/, "");
 
 const MIN_H = 56;
 const MAX_H = 180;
@@ -150,16 +150,24 @@ export function Chat() {
 
   return (
     <div className="w-full">
-      <Card className="gap-0 overflow-hidden py-0">
-        {turns.length > 0 && (
-          <div ref={scrollRef} className="max-h-[36svh] overflow-y-auto border-b md:max-h-[46svh]">
+      <Card className="h-[50svh] min-h-[380px] gap-0 overflow-hidden py-0 md:h-[58svh] md:max-h-[620px] md:min-h-[420px]">
+        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto border-b">
+          {turns.length > 0 ? (
             <div ref={innerRef} className="space-y-6 p-4 md:p-5">
               {turns.map((t) => (
                 <TurnView key={t.id} turn={t} />
               ))}
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
+              <Sparkles size={20} className="text-muted-foreground" />
+              <p className="text-sm font-medium">Ask my agent anything about my work</p>
+              <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
+                It searches my projects and experience, calls tools, and shows every step it takes.
+              </p>
+            </div>
+          )}
+        </div>
 
         <Textarea
           ref={textareaRef}

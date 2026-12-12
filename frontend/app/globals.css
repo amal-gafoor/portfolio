@@ -120,8 +120,22 @@ body {
     border-color 0.5s ease !important;
 }
 
+/* ---------- entrance animation (no JavaScript needed) ---------- */
+.reveal {
+  animation: reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root) {
+    animation: none;
+  }
+  .reveal {
     animation: none;
   }
 }

@@ -10,13 +10,13 @@ and shows its trace, sources and stats for every answer.
 
 ## Run locally (two terminals)
 
-Backend, on http://localhost:8000:
+Backend, on http://localhost:8010:
 ```bash
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # add LLM_API_KEY
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8010
 ```
 
 Frontend, on http://localhost:3000:
@@ -27,7 +27,7 @@ npm run dev
 ```
 
 Without `LLM_API_KEY` the agent runs in demo mode (retrieval + tools, no generated answers).
-Check the backend with http://localhost:8000/health.
+Check the backend with http://localhost:8010/health.
 
 ## Backend layout
 - `app/main.py` — FastAPI app: `POST /chat` (streams NDJSON events), `GET /health`, CORS.
