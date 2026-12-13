@@ -58,7 +58,10 @@ function Results({ groups }: { groups: Group[] }) {
                     </td>
                   )}
                   <td className={td}>
-                    <Clip file={r.file} />
+                    {/* fixed width, otherwise the table squeezes the player down to its menu button */}
+                    <div className="w-[300px]">
+                      <Clip file={r.file} />
+                    </div>
                   </td>
                   <td className={td}>{r.eleven}</td>
                   <td className={`${td} ${r.mineBold === false ? "" : "font-semibold"}`}>{r.mine}</td>
