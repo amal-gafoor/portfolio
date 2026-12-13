@@ -12,8 +12,8 @@ export function Contact() {
         <Card className="py-0">
           <CardContent className="flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-12">
             <div>
-              <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Contact</p>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-[32px]">
+              <h2 className="heading text-2xl leading-tight md:text-4xl">
+                <span className="text-muted-foreground">Contact: </span>
                 Let&apos;s build something that doesn&apos;t break.
               </h2>
               <p className="mt-2 text-sm text-muted-foreground md:text-base">

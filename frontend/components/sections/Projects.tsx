@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/site";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ export function Projects() {
       </Reveal>
       <div className="grid gap-4 md:grid-cols-3">
         {projects.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 3) * 0.06} className={p.featured ? "md:col-span-2" : ""}>
+          <Reveal key={p.title} delay={(i % 3) * 0.06}>
             <Card className="h-full gap-4">
               <CardHeader>
                 <div className="flex items-start justify-between gap-3">
@@ -28,6 +29,13 @@ export function Projects() {
                         </a>
                       </Button>
                     )}
+                    {p.page && (
+                      <Button asChild size="icon-sm">
+                        <Link href={p.page} aria-label={`${p.title} results`}>
+                          <ArrowRight size={15} />
+                        </Link>
+                      </Button>
+                    )}
                     {p.live && (
                       <Button asChild size="icon-sm">
                         <a href={p.live} target="_blank" rel="noreferrer" aria-label={`${p.title} live`}>
@@ -37,11 +45,26 @@ export function Projects() {
                     )}
                   </div>
                 </div>
-                <CardTitle className="text-xl leading-tight tracking-tight">{p.title}</CardTitle>
+                <CardTitle className="text-xl leading-tight tracking-tight">
+                  {p.page ? (
+                    <Link href={p.page} className="hover:underline">
+                      {p.title}
+                    </Link>
+                  ) : (
+                    p.title
+                  )}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex-1">
                 <CardDescription className="leading-relaxed">{p.blurb}</CardDescription>
               </CardContent>
+              {p.page && (
+                <CardContent className="pt-0">
+                  <Link href={p.page} className="text-sm font-medium underline underline-offset-4">
+                    See results and listen to the audio
+                  </Link>
+                </CardContent>
+              )}
               <CardFooter className="flex-wrap gap-1.5">
                 {p.stack.map((s) => (
                   <Badge key={s} variant="secondary">

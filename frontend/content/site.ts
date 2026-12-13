@@ -21,6 +21,14 @@ export const site = {
   resumeUrl: "", // drop a PDF in /public and set "/resume.pdf"
 };
 
+// Home page, under the name.
+export const hero = {
+  question: "What does an AI engineer do?",
+  answer:
+    "An AI engineer builds real products on top of today's generative AI models, connecting them to data and tools so they solve an actual problem. When an off-the-shelf model isn't good enough, they fine-tune it to make it more accurate, more reliable and cheaper to run. Then they prove it works, first by testing on datasets and then by measuring it in production with real users.",
+  closing: "This is exactly what I do.",
+};
+
 export const stats = [
   { value: "1+", label: "year building AI systems" },
   { value: "3", label: "production AI products" },
@@ -34,18 +42,26 @@ export type Project = {
   stack: string[];
   live?: string;
   code?: string;
+  page?: string;
   featured?: boolean;
   tag: string;
 };
 
 export const projects: Project[] = [
   {
+    title: "Malayalam Voice Agent",
+    tag: "Voice AI · Benchmark",
+    blurb:
+      "A phone voice agent for Malayalam and Manglish that runs fully on a laptop. Tested against ElevenLabs on real voices with crowds in the background: it notices the caller has finished faster and gets stuck far less. Every test clip is public.",
+    stack: ["Voice AI", "Speech to text", "Turn detection", "Benchmarking"],
+    page: "/projects/voice-agent",
+  },
+  {
     title: "Flowtropic",
     tag: "Conversational AI · Sales",
     blurb:
       "Full conversational AI sales agent for Instagram. Handles DMs end-to-end with multimodal RAG over product catalogues, session memory in Redis, and a Next.js dashboard for the business.",
     stack: ["FastAPI", "Redis", "Supabase", "Multimodal RAG", "Next.js"],
-    featured: true,
   },
   {
     title: "Agentic ReAct Architecture",
@@ -69,7 +85,6 @@ export const projects: Project[] = [
     blurb:
       "Intelligent digital twin of an industrial gasifier with live sensor integration and an AI expert agent that explains plant state and recommends actions.",
     stack: ["Python", "Live sensors", "AI expert agent", "PostgreSQL"],
-    featured: true,
   },
   {
     title: "License Plate Detection",
@@ -79,31 +94,13 @@ export const projects: Project[] = [
     stack: ["PyTorch", "OpenCV", "Jupyter"],
     code: "https://github.com/amal-gafoor/license-plate-detection",
   },
-  {
-    title: "Syllabus Pacer",
-    tag: "Ed-tech · Web",
-    blurb:
-      "A family of study-pacing apps (Commerce, Humanities, 12th, 9th) that turn a syllabus into a day-by-day plan.",
-    stack: ["JavaScript", "Vercel"],
-    live: "https://syllabus-pacer-commerce.vercel.app",
-    code: "https://github.com/amal-gafoor/syllabus-pacer-commerce",
-  },
-  {
-    title: "Time-table Scheduler",
-    tag: "Scheduling · Web",
-    blurb:
-      "Generates clash-free class timetables from faculty, room and subject constraints, with the logic pushed down into PostgreSQL.",
-    stack: ["PLpgSQL", "PostgreSQL", "Vercel"],
-    live: "https://time-table-scheduler-kappa.vercel.app",
-    code: "https://github.com/amal-gafoor/web",
-  },
 ];
 
 export const experience = [
   {
-    period: "2025 — present",
+    period: "June 2026 to present",
     title: "AI Engineer",
-    org: "Building production AI systems",
+    org: "Eduport Private Limited",
     points: [
       "Shipped a conversational AI sales agent for Instagram (FastAPI + Redis + Supabase + multimodal RAG + Next.js).",
       "Built a digital twin for an industrial gasifier with live sensor data and an AI expert agent.",
@@ -111,7 +108,7 @@ export const experience = [
     ],
   },
   {
-    period: "Graduate",
+    period: "Completed May 2026",
     title: "B.Tech",
     org: "National Institute of Technology, Calicut",
     points: [],
