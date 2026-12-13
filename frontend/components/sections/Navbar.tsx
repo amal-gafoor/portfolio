@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Briefcase, Home, Mail, Sparkles, User } from "lucide-react";
-import { nav, site } from "@/content/site";
+import { nav } from "@/content/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 
@@ -43,7 +43,7 @@ export function Navbar({ base = "", current = "#home" }: { base?: string; curren
         <div className="mx-auto flex max-w-[1100px] justify-end px-12">
           <nav className="pointer-events-auto flex items-center gap-1 rounded-full border bg-background p-1.5 pl-4 shadow-sm">
             <a href={`${base}#home`} className="mr-3 font-mono text-sm font-semibold tracking-tight">
-              {site.shortName.toLowerCase()}
+              amalgafoor
               <span className="text-muted-foreground">.dev</span>
             </a>
             {nav.map((n) => (
