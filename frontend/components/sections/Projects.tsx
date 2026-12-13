@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/site";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GithubIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-[1100px] px-5 py-20 md:px-8 md:py-28">
+    <section id="projects" className="mx-auto max-w-[1100px] px-6 py-20 md:px-12 md:py-28">
       <Reveal>
         <SectionTitle kicker="Projects" title="Things that run in production" />
       </Reveal>
@@ -65,13 +64,6 @@ export function Projects() {
                   </Link>
                 </CardContent>
               )}
-              <CardFooter className="flex-wrap gap-1.5">
-                {p.stack.map((s) => (
-                  <Badge key={s} variant="secondary">
-                    {s}
-                  </Badge>
-                ))}
-              </CardFooter>
             </Card>
           </Reveal>
         ))}

@@ -39,7 +39,6 @@ export const stats = [
 export type Project = {
   title: string;
   blurb: string;
-  stack: string[];
   live?: string;
   code?: string;
   page?: string;
@@ -49,50 +48,38 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Malayalam Voice Agent",
+    title: "Voice Activity Detection for a Malayalam Voice Agent",
     tag: "Voice AI · Benchmark",
     blurb:
-      "A phone voice agent for Malayalam and Manglish that runs fully on a laptop. Tested against ElevenLabs on real voices with crowds in the background: it notices the caller has finished faster and gets stuck far less. Every test clip is public.",
-    stack: ["Voice AI", "Speech to text", "Turn detection", "Benchmarking"],
+      "Hearing the caller is the first step of a voice agent, and every later step depends on it. In a six-step workflow, a great sixth step is no use if the third one is bad. This compares ElevenLabs' voice activity detection with the workflow I built, on real Malayalam voices.",
     page: "/projects/voice-agent",
   },
   {
     title: "Flowtropic",
     tag: "Conversational AI · Sales",
     blurb:
-      "Full conversational AI sales agent for Instagram. Handles DMs end-to-end with multimodal RAG over product catalogues, session memory in Redis, and a Next.js dashboard for the business.",
-    stack: ["FastAPI", "Redis", "Supabase", "Multimodal RAG", "Next.js"],
+      "Sellers on social media lose orders because they can't reply to every customer message in time. On Flowtropic, a seller connects their social media accounts and adds their products. An AI agent then chats with their customers and takes orders, using the product details the seller added.",
+    live: "https://www.flowtropic.me",
   },
   {
-    title: "Agentic ReAct Architecture",
-    tag: "Agentic AI · Reliability",
+    title: "Digital Twin of a Fluidised Bed Gasifier",
+    tag: "Digital twin · Energy · Patent submitted",
     blurb:
-      "An agentic ReAct system designed specifically to eliminate LLM hallucination — every claim is grounded through tool calls and verified before it reaches the user.",
-    stack: ["Python", "LLM agents", "ReAct", "Tool calling"],
+      "A sensor-fitted circular fluidised bed gasifier that turns sawdust into energy, which we designed and built. I wrote the software to control and monitor it, built a digital twin from its sensor data using an LSTM model fine-tuned for accuracy, and added a RAG assistant that explains the system to new users.",
+  },
+  {
+    title: "Agentic AI Pipeline",
+    tag: "Agentic AI · Tool calling",
+    blurb:
+      "An AI agent built from the core parts: a system prompt with its rules, tools it can call, memory of what has happened so far, and a vector database connected through a RAG pipeline. Given a task, it splits it into smaller steps and works through them one by one, picking a tool for each, checking the result and remembering it before moving to the next.",
+    code: "https://github.com/amal-gafoor/agentic-demo-workflow",
+  },
+  {
+    title: "Proper RAG Pipeline",
+    tag: "RAG · Retrieval",
+    blurb:
+      "A retrieval pipeline built to give accurate answers with less hallucination. The question is first rewritten to be clearer, then turned into an embedding. Vector search pulls the matching chunks, a cross-encoder reranks them and keeps the top few, those are compressed down to the parts that matter, and only then does the model write the answer.",
     code: "https://github.com/amal-gafoor/agentic-workflow",
-  },
-  {
-    title: "B2B Sales Automation",
-    tag: "Automation",
-    blurb:
-      "Pipeline that researches prospects, drafts outreach and keeps the CRM current — the manual part of B2B sales, automated.",
-    stack: ["Python", "LLM", "Automation"],
-    code: "https://github.com/amal-gafoor/B2B-Sales-Automation",
-  },
-  {
-    title: "Industrial Gasifier Digital Twin",
-    tag: "Digital twin · IoT",
-    blurb:
-      "Intelligent digital twin of an industrial gasifier with live sensor integration and an AI expert agent that explains plant state and recommends actions.",
-    stack: ["Python", "Live sensors", "AI expert agent", "PostgreSQL"],
-  },
-  {
-    title: "License Plate Detection",
-    tag: "Computer vision",
-    blurb:
-      "Detects and reads vehicle number plates from images and video frames using a trained detection model.",
-    stack: ["PyTorch", "OpenCV", "Jupyter"],
-    code: "https://github.com/amal-gafoor/license-plate-detection",
   },
 ];
 
@@ -102,36 +89,48 @@ export const experience = [
     title: "AI Engineer",
     org: "Eduport Private Limited",
     points: [
-      "Shipped a conversational AI sales agent for Instagram (FastAPI + Redis + Supabase + multimodal RAG + Next.js).",
-      "Built a digital twin for an industrial gasifier with live sensor data and an AI expert agent.",
-      "Designed an agentic ReAct system that grounds every answer to remove hallucination.",
+      "Built a call analysis system end to end: an Android app that collects call logs and call recordings from the phone, and a web dashboard that pulls them in and uses AI to analyse the recordings and the calling patterns.",
+      "Built internal automations that connect Google Play Console, Google Sheets and Google Drive to internal websites.",
+      "Focused on internal tools and AI engineering, including speech and voice analysis of recorded calls.",
     ],
   },
   {
-    period: "Completed May 2026",
-    title: "B.Tech",
+    period: "2022 to 2026",
+    title: "B.Tech in Chemical Engineering",
     org: "National Institute of Technology, Calicut",
-    points: [],
+    points: [
+      "Shipped a conversational AI sales agent for social media sellers.",
+      "Built a digital twin of an industrial gasifier with live sensor data and an AI expert agent.",
+      "Designed agentic AI systems and a proper RAG pipeline.",
+    ],
   },
 ];
 
-export const skills = [
-  {
-    group: "AI / ML",
-    items: ["RAG", "Agentic systems", "PyTorch", "Machine Learning", "LLM infra"],
-  },
-  {
-    group: "Backend",
-    items: ["Python", "FastAPI", "Redis", "PostgreSQL", "SQLAlchemy", "SQL", "Async"],
-  },
-  {
-    group: "Frontend",
-    items: ["Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    group: "Infra",
-    items: ["Supabase", "Vercel", "Session management", "Rate limiting"],
-  },
+export const skills: string[] = [
+  "Python",
+  "FastAPI",
+  "Redis",
+  "SQLAlchemy",
+  "RAG (Retrieval-Augmented Generation)",
+  "LLM integration",
+  "Agentic AI systems and architecture",
+  "PostgreSQL",
+  "NumPy",
+  "Pandas",
+  "Matplotlib",
+  "Machine Learning",
+  "Digital Twin",
+  "System design basics",
+  "PyTorch",
+  "SQL",
+  "Async Python",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Supabase",
+  "Vercel",
+  "Session management",
+  "Rate limiting",
 ];
 
 export const nav = [

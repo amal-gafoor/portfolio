@@ -5,11 +5,11 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export function Experience() {
   return (
-    <section id="experience" className="mx-auto max-w-[1100px] px-5 py-20 md:px-8 md:py-28">
+    <section id="experience" className="mx-auto max-w-[1100px] px-6 py-20 md:px-12 md:py-28">
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-14">
         <div>
           <Reveal>
-            <SectionTitle kicker="About" title="Demos are easy. Load is hard." />
+            <SectionTitle kicker="About" title="Running in production is where the game begins." />
           </Reveal>
           {site.about.map((para, i) => (
             <Reveal key={i} delay={0.05 * (i + 1)}>

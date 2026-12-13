@@ -343,7 +343,6 @@ function MiniProject({ p }: { p: Project }) {
         </div>
       </div>
       <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{p.blurb}</p>
-      <p className="mt-2 font-mono text-[10px] text-muted-foreground">{p.stack.join(" · ")}</p>
     </div>
   );
 }

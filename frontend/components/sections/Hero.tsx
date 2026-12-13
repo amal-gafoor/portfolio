@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Hero() {
   return (
-    <section id="home" className="mx-auto flex min-h-[100svh] max-w-[1100px] flex-col px-5 pb-24 pt-16 md:px-8 lg:pt-8">
+    <section id="home" className="mx-auto flex min-h-[100svh] max-w-[1100px] flex-col px-6 pb-24 pt-16 md:px-12 lg:pt-8">
       {/* name + role — level with the top bar, above its frosted strip (z-40) */}
       <Reveal className="relative z-[45]">
         <h1 className="heading text-[40px] leading-[1.05] md:text-[56px]">{site.name}</h1>
@@ -34,7 +34,7 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.12} className="flex items-center gap-4 md:flex-col md:items-end md:gap-3 md:text-right">
+          <Reveal delay={0.12} className="order-first flex items-center gap-4 md:order-none md:flex-col md:items-end md:gap-3 md:text-right">
             <div className="h-[88px] w-[88px] shrink-0 md:h-[140px] md:w-[140px]">
               <Image
                 src="/avatar.png"

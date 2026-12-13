@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/button";
 
 const icons = [Home, Briefcase, User, Sparkles, Mail];
 
-export function Navbar() {
-  const [active, setActive] = useState("#home");
+// On a project page, pass base="/" so the links go back to the home page sections,
+// and current="#projects" so the Projects button stays highlighted.
+export function Navbar({ base = "", current = "#home" }: { base?: string; current?: string } = {}) {
+  const [active, setActive] = useState(current);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -38,9 +40,9 @@ export function Navbar() {
 
       {/* laptop: floating pill, fixed at the top right of the content column (level with the name) */}
       <header className="pointer-events-none fixed inset-x-0 top-8 z-50 hidden lg:block">
-        <div className="mx-auto flex max-w-[1100px] justify-end px-8">
+        <div className="mx-auto flex max-w-[1100px] justify-end px-12">
           <nav className="pointer-events-auto flex items-center gap-1 rounded-full border bg-background p-1.5 pl-4 shadow-sm">
-            <a href="#home" className="mr-3 font-mono text-sm font-semibold tracking-tight">
+            <a href={`${base}#home`} className="mr-3 font-mono text-sm font-semibold tracking-tight">
               {site.shortName.toLowerCase()}
               <span className="text-muted-foreground">.dev</span>
             </a>
@@ -52,7 +54,7 @@ export function Navbar() {
                 variant={active === n.href ? "default" : "ghost"}
                 className="rounded-full text-sm font-normal"
               >
-                <a href={n.href}>{n.label}</a>
+                <a href={`${base}${n.href}`}>{n.label}</a>
               </Button>
             ))}
             <ThemeToggle className="ml-1" />
@@ -70,7 +72,7 @@ export function Navbar() {
             const Icon = icons[i];
             return (
               <Button key={n.href} asChild size="icon-lg" variant={active === n.href ? "default" : "ghost"} className="rounded-full">
-                <a href={n.href} aria-label={n.label}>
+                <a href={`${base}${n.href}`} aria-label={n.label}>
                   <Icon size={19} />
                 </a>
               </Button>
